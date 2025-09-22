@@ -1,0 +1,10 @@
+{
+  "students": [
+    { "id": 1, "name": "Srujal Patel", "course": "CS", "year": 2 },
+    { "id": 2, "name": "Manav patel", "course": "IT", "year": 3 }
+  ],
+  "events": [
+    { "id": 101, "title": "Hackathon", "date": "2025-09-01" },
+    { "id": 102, "title": "Tech Talk", "date": "2025-09-05" }
+  ]
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student & Events List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: rgb(18, 113, 126); }
+    .card { border: 1px solid #ccc; padding: 12px; margin: 8px 0; border-radius: 6px; }
+    .pagination button { margin: 5px; padding: 5px 10px; }
+  </style>
+</head>
+<body>
+
+  <h2>🎓 Student Profiles</h2>
+  <div id="students"></div>
+  <div class="pagination" id="studentPagination"></div>
+
+  <h2>📅 Events</h2>
+  <div id="events"></div>
+  <div class="pagination" id="eventPagination"></div>
+
+  <script>
+    // JSON Data
+    const jsonData = {
+      "students": [
+        { "id": 1, "name": "Srujal Patel", "course": "CS", "year": 2 },
+        { "id": 2, "name": "Manav Patel", "course": "IT", "year": 3 },
+        { "id": 3, "name": "Mantra Patel", "course": "EC", "year": 1 },
+        { "id": 4, "name": "Prince Patel", "course": "CS", "year": 4 },
+        { "id": 5, "name": "Anjali Patel", "course": "IT", "year": 2 }
+      ],
+      "events": [
+        { "id": 101, "title": "Hackathon", "date": "2025-09-01" },
+        { "id": 102, "title": "Tech Talk", "date": "2025-09-05" },
+        { "id": 103, "title": "Workshop on FCN", "date": "2025-09-10" },
+        { "id": 104, "title": "Webinar on JS", "date": "2025-09-15" }
+      ]
+    };
+
+    
+    let studentPage = 1;
+    let eventPage = 1;
+    const itemsPerPage = 2; 
+
+    
+    function renderStudents(page) {
+      const studentDiv = document.getElementById("students");
+      studentDiv.innerHTML = "";
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageData = jsonData.students.slice(start, end);
+
+      pageData.forEach(stu => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<b>${stu.name}</b> (Year ${stu.year}) - Course: ${stu.course}`;
+        studentDiv.appendChild(div);
+      });
+
+      renderPagination("studentPagination", jsonData.students.length, page, setStudentPage);
+    }
+
+    // Render Events
+    function renderEvents(page) {
+      const eventDiv = document.getElementById("events");
+      eventDiv.innerHTML = "";
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageData = jsonData.events.slice(start, end);
+
+      pageData.forEach(evt => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<b>${evt.title}</b> - Date: ${evt.date}`;
+        eventDiv.appendChild(div);
+      });
+
+      renderPagination("eventPagination", jsonData.events.length, page, setEventPage);
+    }
+
+    
+    function renderPagination(containerId, totalItems, currentPage, callback) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+      if (currentPage > 1) {
+        const prevBtn = document.createElement("button");
+        prevBtn.textContent = "Prev";
+        prevBtn.onclick = () => callback(currentPage - 1);
+        container.appendChild(prevBtn);
+      }
+
+      if (currentPage < totalPages) {
+        const nextBtn = document.createElement("button");
+        nextBtn.textContent = "Next";
+        nextBtn.onclick = () => callback(currentPage + 1);
+        container.appendChild(nextBtn);
+      }
+    }
+
+    
+    function setStudentPage(page) {
+      studentPage = page;
+      renderStudents(studentPage);
+    }
+    function setEventPage(page) {
+      eventPage = page;
+      renderEvents(eventPage);
+    }
+
+    
+    renderStudents(studentPage);
+    renderEvents(eventPage);
+  </script>
+
+</body>
+</html>
